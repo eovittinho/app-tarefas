@@ -1,0 +1,47 @@
+
+@model IEnumerable<app_tarefas.Models.Tarefa>
+
+<h1>Tarefas</h1>
+<a class="btn btn-success mb-2" href="/Tarefas/Create">Criar Nova Tarefa</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Data de Criação</th>
+            <th>Data de Conclusão</th>
+            <th>Concluída</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tarefa in Model)
+        {
+            <tr>
+                <td>@tarefa.Id</td>
+                <td>@tarefa.Nome</td>
+                <td>@tarefa.Descricao</td>
+                <td>@tarefa.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(tarefa.DataConclusao.HasValue ? tarefa.DataConclusao.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+                <td>
+                    @if (tarefa.Concluida == true)
+                    {
+                        <span style="color:green; text-decoration: line-through; font-weight: bold; font-size: 1.2em;">
+                            ✅ Concluída
+                        </span>
+                    }
+                    else
+                    {
+                        <span style="color:gray;">Não</span>
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/Tarefas/Edit/@tarefa.Id">Editar</a>
+                    <a class="btn btn-info btn-sm" href="/Tarefas/Details/@tarefa.Id">Detalhes</a>
+                    <a class="btn btn-danger btn-sm" href="/Tarefas/Delete/@tarefa.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

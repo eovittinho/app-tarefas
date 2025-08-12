@@ -1,0 +1,13 @@
+@model app_tarefas.Models.Tipo
+@{
+    ViewData["Title"] = "Detalhes do Tipo";
+}
+<h2>Detalhes do Tipo</h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Nome</h5>
+        <p class="card-text"><strong>Descrição:</strong> @Model.Descricao</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </div>
+</div>

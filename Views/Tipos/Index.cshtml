@@ -1,0 +1,30 @@
+
+@model IEnumerable<app_tarefas.Models.Tipo>
+
+<h1>Tipos de Tarefa</h1>
+<a class="btn btn-success mb-2" href="/Tipos/Create">Criar Novo Tipo</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tipo in Model)
+        {
+            <tr>
+                <td>@tipo.Id</td>
+                <td>@tipo.Nome</td>
+                <td>@tipo.Descricao</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/Tipos/Edit/@tipo.Id">Editar</a>
+                    <a class="btn btn-info btn-sm" href="/Tipos/Details/@tipo.Id">Detalhes</a>
+                    <a class="btn btn-danger btn-sm" href="/Tipos/Delete/@tipo.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

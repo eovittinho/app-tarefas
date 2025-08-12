@@ -1,0 +1,36 @@
+@model app_tarefas.Models.Tarefa
+@{
+    ViewData["Title"] = "Criar Tarefa";
+}
+<h2>Criar Tarefa</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Nome" class="form-label">Título</label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descricao" class="form-label">Descrição</label>
+        <input asp-for="Descricao" class="form-control" />
+        <span asp-validation-for="Descricao" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data e Hora de Criação</label>
+        <input class="form-control" value="@DateTime.Now.ToString("dd/MM/yyyy HH:mm")" readonly />
+        <small class="text-muted">Este campo é preenchido automaticamente.</small>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DataConclusao" class="form-label">Data e Hora de Conclusão</label>
+        <input asp-for="DataConclusao" class="form-control" type="datetime-local" />
+        <span asp-validation-for="DataConclusao" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Concluida" class="form-label">Concluída</label>
+        <input asp-for="Concluida" type="checkbox" class="form-check-input" />
+    </div>
+    <button type="submit" class="btn btn-success">Criar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
